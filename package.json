@@ -1,0 +1,21 @@
+{
+  "name": "popis",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test:tools": "python3 -m unittest discover -s tests/tools -p \"test_*.py\"",
+    "test:unit": "node --test \"tests/server/*.test.mjs\" \"tests/client/*.test.mjs\"",
+    "test:e2e": "node tools/build.mjs && node --test --test-concurrency=1 \"tests/e2e/*.spec.mjs\"",
+    "test": "npm run test:tools && npm run test:unit && npm run test:e2e",
+    "dev": "node tools/build.mjs && node tools/dev-server.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.63.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/geologica": "^6.0.1",
+    "barcode-detector": "^3.2.6"
+  }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12233F">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Popis</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css?v=__VERSION__">
+</head>
+<body>
+  <header class="bar">
+    <span class="bar__title">Popis</span>
+    <button id="who" class="bar__who" type="button" hidden></button>
+    <span class="bar__status">
+      <button id="pending" class="bar__pending" type="button" hidden></button>
+      <span id="net" class="bar__net"></span>
+    </span>
+  </header>
+
+  <p id="storage-warning" class="banner" hidden>Telefoni nuk po i ruan dot regjistrimet. Mos e mbyll faqen derisa të dërgohen.</p>
+
+  <main>
+    <section id="view-setup" class="setup" hidden>
+      <h1>Popisi i shitores</h1>
+      <p class="setup__lead">Shkruaj emrin tënd dhe kodin e hyrjes. Kjo bëhet vetëm një herë në këtë telefon.</p>
+      <form id="setup-form" novalidate autocomplete="off">
+        <label for="setup-name">Emri yt</label>
+        <input id="setup-name" type="text" maxlength="40" autocapitalize="words" enterkeyhint="next">
+        <label for="setup-pin">Kodi i hyrjes</label>
+        <input id="setup-pin" type="text" inputmode="numeric" maxlength="12" enterkeyhint="go">
+        <p id="setup-error" class="error" role="alert" hidden></p>
+        <button id="setup-go" class="primary" type="submit">Vazhdo</button>
+      </form>
+    </section>
+
+    <section id="view-main" hidden>
+      <nav class="tabs" role="tablist">
+        <button id="tab-register" role="tab" aria-selected="true" aria-controls="panel-register" type="button">Regjistro</button>
+        <button id="tab-list" role="tab" aria-selected="false" aria-controls="panel-list" type="button">Lista</button>
+      </nav>
+
+      <div id="panel-register" role="tabpanel" aria-labelledby="tab-register">
+        <form id="form" novalidate autocomplete="off">
+          <label for="barcode">Barkodi</label>
+          <div class="scanrow">
+            <input id="barcode" type="text" inputmode="numeric" maxlength="100" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+            <button id="scan" class="scan" type="button">
+              <svg viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><path d="M1 1v20M5 1v20M8 1v20M13 1v20M16 1v20M21 1v20M24 1v20M27 1v20" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span>Skano</span>
+            </button>
+          </div>
+          <p id="notice" class="notice" hidden></p>
+
+          <label for="name">Emri</label>
+          <textarea id="name" rows="1" maxlength="200" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Kërko me emër ose shifër"></textarea>
+          <div id="suggestions" class="suggestions" hidden></div>
+          <p id="article-code" class="hint" hidden></p>
+
+          <label for="qty">Sasia</label>
+          <div class="qtyrow">
+            <input id="qty" type="text" inputmode="decimal" maxlength="12" enterkeyhint="next">
+            <span id="unit" class="unit"></span>
+          </div>
+
+          <label for="note">Shënim <span class="optional">(nëse duhet)</span></label>
+          <input id="note" type="text" maxlength="300" enterkeyhint="done">
+
+          <p id="error" class="error" role="alert" hidden></p>
+          <div class="actions">
+            <button id="clear" class="quiet" type="button">Pastro</button>
+            <button id="next" class="primary" type="submit">Next</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="panel-list" role="tabpanel" aria-labelledby="tab-list" hidden>
+        <input id="list-search" type="search" placeholder="Kërko në listë" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <p id="list-count" class="hint"></p>
+        <ul id="list" class="list"></ul>
+        <button id="list-more" class="quiet wide" type="button" hidden>Shfaq më shumë</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>
+    <span>U ruajt me sukses</span>
+  </div>
+
+  <div id="scanner" class="scanner" hidden>
+    <video id="scan-video" playsinline muted></video>
+    <div class="scanner__frame" aria-hidden="true"></div>
+    <p id="scan-hint" class="scanner__hint">Drejtoje kamerën te barkodi</p>
+    <button id="scan-close" class="scanner__close" type="button">Mbyll</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js?v=__VERSION__"></script>
+</body>
+</html>
