@@ -16,6 +16,19 @@ and every record lands in one shared Google Sheet.
 
 Design: `docs/superpowers/specs/2026-12-29-popis-design.md`
 
+## Where it runs
+
+- Page: https://byramidoteth.github.io/popis/ (the `gh-pages` branch holds the built `dist/`).
+- Spreadsheet: "Popis – Balkan Group" in the company Google account.
+- Script: the Apps Script project "Popis" attached to that spreadsheet
+  (Extensions → Apps Script), deployed as a web app, version 1.
+- Access code: sheet "Cilësimet", cell B2. Change it there at any time.
+
+To publish a change to the page: `npm run build`, then replace the contents of
+the `gh-pages` branch with `dist/`. To publish a change to the script: paste
+`apps-script/Code.gs` into the editor, then Deploy → Manage deployments →
+edit → New version (the web address stays the same).
+
 ## Decisions already made
 
 - Popis records live in their own sheet; the article list is read-only.
